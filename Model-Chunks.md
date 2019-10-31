@@ -32,6 +32,9 @@ Contains information on the model meshes. 0x40 bytes in size.
 ## Mesh Buffer
 
 ### Weight Table
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
 | -0x00 | 4 | Byte[4]| Array of 4 indices. |
 | -0x04 | 16 | Float[4] | Array of 4 weights. |
 
@@ -39,6 +42,8 @@ Contains information on the model meshes. 0x40 bytes in size.
 
 Usually these entries are 0x30. Sizes and data will depend on format in mesh chunk. 
 
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
 | -0x00 | 12 | Float[4] | Position. |
 | -0x0C | 4| Float | Unknown. |
 | -0x10 | 12 | Float[3] | Normals. |
