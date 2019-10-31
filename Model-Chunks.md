@@ -19,3 +19,28 @@ Contains information on the model meshes. 0x40 bytes in size.
 | -0x26 | 4 | UInt32| Unknown. 0xFFFF for static meshes without weight table/pointer.|
 | -0x28 | 2 | UInt16| Unknown. |
 | -0x2A | 4 | UInt32| Unknown. |
+
+## Vertex Pointers
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| -0x00 | 4 | UInt32| Offset to weight table if used (toggled in mesh  chunk) |
+| -0x04 | 4 | UInt32| Offset to vertex table. |
+| -0x08 | 4 | UInt32| Offset to index table. Unsure the purpose for this. |
+
+
+## Mesh Buffer
+
+### Weight Table
+| -0x00 | 4 | Byte[4]| Array of 4 indices. |
+| -0x04 | 16 | Float[4] | Array of 4 weights. |
+
+### Vertex Table
+
+Usually these entries are 0x30. Sizes and data will depend on format in mesh chunk. 
+
+| -0x00 | 12 | Float[4] | Position. |
+| -0x0C | 4| Float | Unknown. |
+| -0x10 | 12 | Float[3] | Normals. |
+| -0x1C | 8 | Float[2] | TexCoords0. |
+| -0x26 | 12| Float[3] | Unknown. |
