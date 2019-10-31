@@ -48,6 +48,8 @@ Chunk tables are very important to map out the data in the file entries. These c
 First it loops though entries with the magic 0x2001301.
 Inside these chunks usually contain a identifier and a hash for the object.
 
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
 | -0x00 | 4 | UInt32| Magic. Always 0x2001301 |
 | -0x04 | 4 | UInt32| Chunk Size. Usually 8. |
 | -0x08 | 4 | UInt32| Chunk Type. |
@@ -57,6 +59,8 @@ if (not last entry this appears!
 
 Next is the sub chunks which contain the main data.
 
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
 | -0x00 | 4 | UInt32| Chunk Type. |
 | -0x04 | 4 | UInt32| Chunk Size. |
 | -0x08 | 4 | UInt32| Chunk Offset. |
