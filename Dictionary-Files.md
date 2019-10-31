@@ -82,3 +82,6 @@ Next is the sub chunks which contain the main data.
 | -0xB333| MaterialPresetStrings |
 | -0xB007| MeshIndices |
 | -0xB400| ShaderData |
+
+## Chunk Data
+[- Models](https://github.com/KillzXGaming/LM3_Research/wiki/Model-Chunks)
