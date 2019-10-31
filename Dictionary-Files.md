@@ -1,6 +1,6 @@
 LM3 uses .dict files to lookup data with .data files. 
 
-## Footer
+## Header
 
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
