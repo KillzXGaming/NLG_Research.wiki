@@ -48,6 +48,8 @@ Chunk tables are very important to map out the data in the file entries. These c
 First it loops though entries with the magic 0x2001301.
 Inside these chunks usually contain a identifier and a hash for the object.
 
+**Note these are in files 0 - 52!**
+
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | -0x00 | 4 | UInt32| Magic. Always 0x2001301 |
@@ -61,6 +63,22 @@ Next is the sub chunks which contain the main data.
 
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
-| -0x00 | 4 | UInt32| Chunk Type. |
+| -0x00 | 2 | UInt16 | Chunk Type. |
+| -0x02 | 2 | UInt16 | Unknown. |
 | -0x04 | 4 | UInt32| Chunk Size. |
 | -0x08 | 4 | UInt32| Chunk Offset. |
+
+## Chunk Types
+
+| Value | Type |
+| --- | --- |
+| -0xB501 | TextureHeader|
+| -0xB502 | TextureData|
+| -0xB006| Model Info (Start of the model data) | 
+| -0xB003| Mesh Data |
+| -0xB004| Vertex Pointers |
+| -0xB001| Model Matrix |
+| -0xB005| Mesh Buffers |
+| -0xB333| MaterialPresetStrings |
+| -0xB007| MeshIndices |
+| -0xB400| ShaderData |
