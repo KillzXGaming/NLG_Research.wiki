@@ -7,6 +7,8 @@
 
 ## Texture Header (pointed by the second chunk list in the file table)
 
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
 | -0x00 | 4 | UInt32| Hash ID. (Matches the first chunk header) |
 | -0x04 | 2 | UInt16| Width. |
 | -0x06 | 2 | UInt16| Height. |
