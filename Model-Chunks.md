@@ -9,7 +9,7 @@ Contains information on the model meshes. 0x40 bytes in size.
 | -0x00 | 4 | UInt32| Hash ID. |
 | -0x04 | 4 | UInt32| Offset to indices/faces. Relative to the mesh buffer chunk. |
 | -0x08 | 2 | UInt16| Index Count. |
-| -0x0A | 2 | UInt16| [Index Format](https://github.com/KillzXGaming/LM3_Research/wiki/Model-Chunks/_edit#face-type) |
+| -0x0A | 2 | UInt16| [Index Format](https://github.com/KillzXGaming/LM3_Research/wiki/Model-Chunks#index-format) |
 | -0x0E | 4 | UInt32| Vertex Count. |
 | -0x12 | 4 | UInt32| Unknown. |
 | -0x16 | 2 | UInt16| Unknown. (shifts by 4 each mesh) |
