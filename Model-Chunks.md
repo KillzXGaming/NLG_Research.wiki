@@ -9,7 +9,7 @@ Contains information on the model meshes. 0x40 bytes in size.
 | -0x00 | 4 | UInt32| Hash ID. |
 | -0x04 | 4 | UInt32| Offset to indices/faces. Relative to the mesh buffer chunk. |
 | -0x08 | 2 | UInt16| Index Count. |
-| -0x0A | 2 | UInt16| Index Format. |
+| -0x0A | 2 | UInt16| [Index Format](https://github.com/KillzXGaming/LM3_Research/wiki/Model-Chunks/_edit#face-type) |
 | -0x0E | 4 | UInt32| Vertex Count. |
 | -0x12 | 4 | UInt32| Unknown. |
 | -0x16 | 2 | UInt16| Unknown. (shifts by 4 each mesh) |
@@ -20,13 +20,25 @@ Contains information on the model meshes. 0x40 bytes in size.
 | -0x28 | 2 | UInt16| Unknown. |
 | -0x2A | 4 | UInt32| Unknown. |
 
+### Index Format
+| Value | Type|
+| --- | --- |
+| -0x0000 | UShort|
+| -0x8000 | Byte |
+
+### Index Table
+
+To read faces, you use the mesh buffer chunk and seek the indices offset in the mesh header. Look through the indices count and read them based on the type.
+
+
+
 ## Vertex Pointers
 
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | -0x00 | 4 | UInt32| Offset to weight table if used (toggled in mesh  chunk) |
 | -0x04 | 4 | UInt32| Offset to vertex table. |
-| -0x08 | 4 | UInt32| Offset to index table. Unsure the purpose for this. |
+| -0x08 | 4 | UInt32| Offset to some sort of table. Unsure the purpose for this. |
 
 
 ## Mesh Buffer
@@ -47,5 +59,5 @@ Usually these entries are 0x30. Sizes and data will depend on format in mesh chu
 | -0x00 | 12 | Float[4] | Position. |
 | -0x0C | 4| Float | TexCoordU. |
 | -0x10 | 12 | Float[3] | Normals. |
-| -0x1C | 4| Float[ | TexCoordV. |
+| -0x1C | 4| Float | TexCoordV. |
 | -0x20 | 16| Float[4] | Tangent. |
