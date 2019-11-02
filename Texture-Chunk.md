@@ -40,3 +40,6 @@
 | -0x1E| ASTC_8x5|
 | -0x1F| ASTC_8x6|
 | -0x20| ASTC_8x8|
+
+### Image Data
+This part is the next chunk right after the texture header. (0xB502)
