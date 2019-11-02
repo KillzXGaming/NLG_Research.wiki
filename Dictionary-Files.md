@@ -33,6 +33,8 @@ The first 52 files are used for chunk tables. Usually they may duplicate the tab
 
 ## File Entry
 
+**Note compression is ZLIB**
+
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | -0x00 | 4 | UInt32| Offset |
