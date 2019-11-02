@@ -45,7 +45,7 @@ Usually these entries are 0x30. Sizes and data will depend on format in mesh chu
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | -0x00 | 12 | Float[4] | Position. |
-| -0x0C | 4| Float | Unknown. |
+| -0x0C | 4| Float | TexCoordU. |
 | -0x10 | 12 | Float[3] | Normals. |
-| -0x1C | 8 | Float[2] | TexCoords0. |
-| -0x26 | 12| Float[3] | Unknown. |
+| -0x1C | 4| Float[ | TexCoordV. |
+| -0x20 | 16| Float[4] | Tangent. |
