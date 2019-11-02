@@ -16,7 +16,7 @@
 | -0x08 | 1 | UInt8| padding. |
 | -0x09 | 1 | UInt8| Array Count. 6 for cubemaps. |
 | -0x0A | 1 | UInt8| Unknown. |
-| -0x0B | 1 | UInt8| Texture Format. |
+| -0x0B | 1 | UInt8| [Texture Format.](https://github.com/KillzXGaming/LM3_Research/wiki/Texture-Chunk#texture-format) |
 | -0x0C | 1 | UInt8| Unknown. |
 | -0x0D | 2 | UInt16| Unknown. |
 
