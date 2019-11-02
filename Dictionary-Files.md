@@ -1,5 +1,7 @@
 LM3 uses .dict files to lookup data with .data files. 
 
+The format is an updated version of dark moon's format which is currently have been used in many NLG games, back since Wii. This format has additional changes such as new header structure, additional chunk table, many more file entries (over 120 total over the original 7), and tons more changes within the chunks themselves. 
+
 ## Header
 
 | Offset | Size | Type | Description |
@@ -87,3 +89,4 @@ Next is the sub chunks which contain the main data.
 
 ## Chunk Data
 [- Models](https://github.com/KillzXGaming/LM3_Research/wiki/Model-Chunks)
+[- Textures](https://github.com/KillzXGaming/LM3_Research/wiki/Texture-Chunk)
