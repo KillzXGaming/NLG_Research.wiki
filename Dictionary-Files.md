@@ -86,6 +86,12 @@ Next is the sub chunks which contain the main data.
 | -0xB333| MaterialPresetStrings |
 | -0xB007| MeshIndices |
 | -0xB400| ShaderData |
+| -0x7101| Animation Header (0x20 is frame count)|
+| -0x7102| Animation Hashes|
+| -0x7103| Animation Key Data|
+| -0x7104| Animation Frame Data? uints with frames|
+| -0x7106| Animation Frame Data? ushort with frames|
+
 
 ## Chunk Data
 [- Models](https://github.com/KillzXGaming/LM3_Research/wiki/Model-Chunks)
