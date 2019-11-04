@@ -90,8 +90,8 @@ Next is the sub chunks which contain the main data.
 | -0x7102| Animation Hashes|
 | -0x7103| Animation Key Data|
 | -0x7104| Animation Frame Data? uints with frames|
-| -0x7106| Animation Frame Data? ushort with frames|
-
+| -0x7106| Animation Frame Data? ushort with frames. Not always used. Counter at 0x24 in header.|
+in 
 
 ## Chunk Data
 [- Models](https://github.com/KillzXGaming/LM3_Research/wiki/Model-Chunks)
