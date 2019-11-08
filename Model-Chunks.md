@@ -1,5 +1,8 @@
 ## Model Chunk
 This chunk has a list of models which contain a hash and the number of meshes.
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
 | -0x00 | 4 | UInt32| Hash ID. |
 | -0x04 | 4 | UInt32| Mesh Count. |
 | -0x08 | 4| UInt32| Unknown. |
