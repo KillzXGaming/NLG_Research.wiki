@@ -10,8 +10,8 @@ The format is an updated version of dark moon's format which is currently have b
 | -0x04 | 2 | UInt16| Unknown |
 | -0x06 | 1 | Byte | Value = 1 if files are compressed. |
 | -0x07 | 1 | Byte | padding. |
-| -0x08 | 4 | UInt32 | Largest file. |
-| -0x0C | 1 | Byte | Number of file entries. |
+| -0x08 | 4 | UInt32 | Largest block size. |
+| -0x0C | 1 | Byte | Number of block entries. |
 | -0x0D | 1 | Byte | Number of chunk info entries. |
 | -0x0E | 1 | Byte | Number of string entries. Always 3. |
 | -0x0F | 1 | Byte | padding. |
@@ -30,10 +30,10 @@ Currently all the data in these are unknown.
 | -0x10 | 4 | UInt32| Unknown |
 | -0x14 | 4 | UInt32| Unknown |
 
-Next is the actual file chunks. These are 0x10 bytes in length.
-The first 52 files are used for chunk tables. Usually they may duplicate the tables between files or leave them empty.
+Next is the actual block chunks. These are 0x10 bytes in length.
+The first 52 blocks are used for chunk tables. Usually they may duplicate the tables between files or leave them empty.
 
-## File Entry
+## Block Entry
 
 **Note compression is ZLIB**
 
@@ -50,7 +50,8 @@ The first 52 files are used for chunk tables. Usually they may duplicate the tab
 Chunk tables are very important to map out the data in the file entries. These contain offsets, sizes, and identifiers for the section being used.
 
 First it loops though entries with the magic 0x2001301.
-Inside these chunks usually contain a identifier and a hash for the object.
+Inside these chunks usually contain a identifier and a hash for the object. 
+These are the actual files which were packed into the dictionary.
 
 **Note these are in files 0 - 52!**
 
@@ -68,9 +69,11 @@ Next is the sub chunks which contain the main data.
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | -0x00 | 2 | UInt16 | Chunk Type. |
-| -0x02 | 2 | UInt16 | Unknown. |
+| -0x02 | 2 | UInt16 | Flags. |
 | -0x04 | 4 | UInt32| Chunk Size. |
 | -0x08 | 4 | UInt32| Chunk Offset. |
+
+The flags value determines which block to index to. Currently the specific value for LM3 is unknown.
 
 ## Chunk Types
 
@@ -78,13 +81,14 @@ Next is the sub chunks which contain the main data.
 | --- | --- |
 | -0xB501 | TextureHeader|
 | -0xB502 | TextureData|
-| -0xB006| Model Info (Start of the model data) | 
+| -0xB001| Model Matrix |
+| -0xB002| Model Data |
 | -0xB003| Mesh Data |
 | -0xB004| Vertex Pointers |
-| -0xB001| Model Matrix |
 | -0xB005| Mesh Buffers |
-| -0xB333| MaterialPresetStrings |
+| -0xB006| Material Data (Start of the model data) | 
 | -0xB007| MeshIndices |
+| -0xB333| MaterialPresetStrings |
 | -0xB400| ShaderData |
 | -0x7101| Animation Header (0x20 is frame count)|
 | -0x7102| Animation Hashes and some additional data.|
