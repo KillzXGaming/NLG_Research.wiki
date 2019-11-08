@@ -1,5 +1,11 @@
-## Model Info Chunk
-This chunk contains hashes for texture IDs mapped to meshes. Although it's unclear how the chunk is structured and what texture to map to which mesh.
+## Model Chunk
+This chunk has a list of models which contain a hash and the number of meshes.
+| -0x00 | 4 | UInt32| Hash ID. |
+| -0x04 | 4 | UInt32| Mesh Count. |
+| -0x08 | 4| UInt32| Unknown. |
+
+## Material Chunk
+This chunk contains hashes for texture IDs mapped to meshes. The structure varies between presets the mesh used (determined by the preset hash in the mesh chunk)
 
 ## Mesh Chunks
 Contains information on the model meshes. 0x40 bytes in size.
