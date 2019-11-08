@@ -96,7 +96,6 @@ The flags value determines which block to index to. Currently the specific value
 | -0x7104| Animation Frame Data? uints with frames|
 | -0x7105| Animation Hashes + a uint next to each one. |
 | -0x7106| Animation Frame Data? ushort with frames. Not always used. Counter at 0x24 in header.|
-in 
 
 ## Chunk Data
 [- Models](https://github.com/KillzXGaming/LM3_Research/wiki/Model-Chunks)
