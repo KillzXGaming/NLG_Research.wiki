@@ -78,6 +78,7 @@ The flags value determines which block to index to. Currently the specific value
 ## Chunk Types
 
 File specific chunks (always 8 in size. Has magic and then hash.
+
 | Value | Type |
 | --- | --- |
 | -0x5000 | Script File |
@@ -86,6 +87,7 @@ File specific chunks (always 8 in size. Has magic and then hash.
 | -0x7000 | Animation File |
 
 Data chunks
+
 | Value | Type |
 | --- | --- |
 | -0xB501 | TextureHeader|
