@@ -96,7 +96,7 @@ I am unsure the purpose but this section has 16 floats, possibly of a 4x4 matrix
 | -0x1E | 4 | UInt32 | Material Offset|
 | -0x22 | 4 | UInt32 | Unknown |
 | -0x26 | 4 | UInt32 | Unknown |
-| -0x2A | 6 | Byte[10]| Unknown |
+| -0x2A | 6 | Byte[6]| Unknown |
 
 ### Mesh  Data (GLG)
 
