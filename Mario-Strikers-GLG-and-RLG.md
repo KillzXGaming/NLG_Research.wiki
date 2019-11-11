@@ -57,6 +57,8 @@ I am unsure the purpose but this section has 16 floats, possibly of a 4x4 matrix
 
 ### Model Data (GLG)
 
+**Model Count = SectionSize / 16**
+
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | -0x00 | 4 | UInt32| Mesh Count |
@@ -66,6 +68,8 @@ I am unsure the purpose but this section has 16 floats, possibly of a 4x4 matrix
 
 ### Model Data (RLG)
 
+**Model Count = SectionSize / 12**
+
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | -0x00 | 4 | UInt32| Hash ID |
@@ -74,6 +78,8 @@ I am unsure the purpose but this section has 16 floats, possibly of a 4x4 matrix
 
 
 ### Mesh  Data (RLG)
+
+**Mesh Count = SectionSize / 48**
 
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
@@ -133,6 +139,8 @@ Below may include more data and may vary between material hash the mesh uses.
 
 ## Vertex Attribute (RLG)
 
+**Attribute Count = SectionSize / 8**
+
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | -0x00 | 4 | UInt32| Offset |
@@ -141,6 +149,8 @@ Below may include more data and may vary between material hash the mesh uses.
 | -0x06 | 2 | UInt16| Unknown|
 
 ## Vertex Attribute (GLG)
+
+**Attribute Count = SectionSize / 6**
 
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
@@ -174,11 +184,15 @@ This section simply stores all the bone and hash data. After the section header 
 
 ### Bone Mesh Hashes
 
+**Hash Count = SectionSize / 4**
+
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | -0x00 | Varies | UInt32[Number of bones mesh uses] | Bone Hash ID|
 
 ### Bone Data
+
+**Bone Count = SectionSize / 68**
 
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
