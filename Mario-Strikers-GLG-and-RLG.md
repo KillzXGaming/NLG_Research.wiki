@@ -1,4 +1,4 @@
-Mario strikers uses .glg and .rlg files for model data.
+Mario strikers uses .glg and .rlg files for model data. The same structures are also used for Punch Out Wii and eventually updated for newer NLG like Luigi's Mansion 2/3. 
 
 Offsets are always relative to the section if they have any.
 
