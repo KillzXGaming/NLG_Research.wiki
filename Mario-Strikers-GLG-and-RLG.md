@@ -15,6 +15,7 @@ Offsets are always relative to the section if they have any.
 
 NLG uses this structure often to go through every single section in the file. The very first one, the size will always go to the end of the file. 
 These will loop through many sub sections and the type ID determines the section used.
+The same structure setup is used for other file types too like animations. 
 
 ### Type IDs
 
