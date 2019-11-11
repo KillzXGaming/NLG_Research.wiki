@@ -98,10 +98,10 @@ I am unsure the purpose but this section has 16 floats, possibly of a 4x4 matrix
 | -0x2A | 6 | Byte[6]| Unknown |
 
 ### Index Flags
-| Value | Operation |
-| --- | --- | 
-| Index Count | IndexFlags & 0xffffff | 
-|[Index Format](https://github.com/KillzXGaming/NLG_Research/wiki/Mario-Strikers-GLG-RLG#face-format)| IndexFlags >> 24 | 
+| Value | Type | Operation |
+| --- | --- | --- | 
+| Index Count |  UInt32 | IndexFlags & 0xffffff | 
+|[Index Format](https://github.com/KillzXGaming/NLG_Research/wiki/Mario-Strikers-GLG-RLG#face-format) | UInt16 |  IndexFlags >> 24 | 
 
 ### Mesh  Data (GLG)
 
