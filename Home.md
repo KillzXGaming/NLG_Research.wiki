@@ -1,1 +1,1 @@
-Welcome to the LM3_Research wiki!
+Welcome to the NLG Research wiki!
