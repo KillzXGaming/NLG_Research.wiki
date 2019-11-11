@@ -79,7 +79,7 @@ I am unsure the purpose but this section has 16 floats, possibly of a 4x4 matrix
 | -0x00 | 4 | UInt32 | Index Start Offset |
 | -0x04 | 2| UInt16 | [Index Format](https://github.com/KillzXGaming/NLG_Research/wiki/Mario-Strikers-GLG-RLG#face-format)|
 | -0x06 | 2| UInt16 | Index Count |
-| -0x08 | 1| Byte| [Face Type] (https://github.com/KillzXGaming/NLG_Research/wiki/Mario-Strikers-GLG-RLG#face-type)|
+| -0x08 | 1| Byte| [Face Type](https://github.com/KillzXGaming/NLG_Research/wiki/Mario-Strikers-GLG-RLG#face-type)|
 | -0x09 | 1| Byte| Attribute Count|
 | -0x0A | 4 | UInt32 | Unknown |
 | -0x0E | 4 | UInt32 | Material Hash ID|
