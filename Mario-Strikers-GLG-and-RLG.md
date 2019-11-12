@@ -8,7 +8,8 @@ Offsets are always relative to the section if they have any.
 
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
-| -0x00 | 4 | UInt32| Type ID. |
+| -0x00 | 2 | UInt16| Flags. |
+| -0x02 | 2 | UInt16| Type ID. |
 | -0x04 | 4 | UInt32| Section Size. |
 
 **If the file is RLG make sure to align by 4 at the end.**
