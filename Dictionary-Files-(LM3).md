@@ -85,6 +85,7 @@ File specific chunks (always 8 in size. Has magic and then hash.
 | -0xB500 | Texture File |
 | -0xB000 | Model File |
 | -0x7000 | Animation File |
+| -0x7100 | Skeleton File |
 
 Data chunks
 
@@ -101,12 +102,12 @@ Data chunks
 | -0xB007| MeshIndices |
 | -0xB333| MaterialPresetStrings |
 | -0xB400| ShaderData |
-| -0x7101| Animation Header (0x20 is frame count)|
-| -0x7102| Animation Hashes and some additional data.|
-| -0x7103| Animation Key Data|
+| -0x7101| Skeleton Header|
+| -0x7102| Skeleton Hashes and some additional data.|
+| -0x7103| Skeleton Bone Coordinate Data (Local)|
 | -0x7104| Animation Frame Data? uints with frames|
-| -0x7105| Animation Hashes + a uint next to each one. |
-| -0x7106| Animation Frame Data? ushort with frames. Not always used. Counter at 0x24 in header.|
+| -0x7105| Bone Hashes and IDs|
+| -0x7106| Bone Parenting. |
 
 ## Chunk Data
 [- Models](https://github.com/KillzXGaming/LM3_Research/wiki/Model-Chunks)
