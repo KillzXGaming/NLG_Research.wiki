@@ -4,5 +4,3 @@
 - How do multiple file tables work? Most of the time they include duplicate entries. Some entries adjust the offset slightly. 
 - What does the chunk info data at the start of the file do? Do they somehow affect file tables?
 - How can Havok files be ripped? They use 2015 SDK, but tools give version issues with some classes.
-- Why do astc_6x6 textures often break? Does something control the block height manually?
-- How do bones connect to each other? I don't see any sign of indices to connect to.
