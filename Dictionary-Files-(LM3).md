@@ -59,10 +59,13 @@ These are the actual files which were packed into the dictionary.
 | --- | --- | --- | --- |
 | -0x00 | 4 | UInt32| Magic. Always 0x2001301 |
 | -0x04 | 4 | UInt32| Chunk Size. Usually 8. |
-| -0x08 | 4 | UInt32| Chunk Type. |
-| -0x0C | 4 | UInt32| Unknown |
-if (not last entry this appears!
-| -0x10 | 4 | UInt32| Unknown |
+| -0x08 | 4 | UInt32| Chunk Offset. |
+| -0x0C | 2 | UInt16| Chunk Type.|
+| -0x0E | 2 | UInt16| Flags.|
+| -0x10 | 4 | UInt32| Sub chunk count or size of chunk data. |
+| -0x14 | 4 | UInt32| Chunk start index or chunk data offset. |
+
+After the file chunk table, you need to seek back 2 bytes on the last entry.
 
 Next is the sub chunks which contain the main data.
 
@@ -81,10 +84,19 @@ File specific chunks (always 8 in size. Has magic and then hash.
 
 | Value | Type |
 | --- | --- |
+| -0x20| Texture Hashes |
+| -0x21| Model Hashes |
+| -0x30| Cutscene NLB File|
+| -0x31| Config File (.txt)|
+| -0x1200| Video File (MPEG) |
+| -0x1302| Animation Bundle Hashes |
+| -0x3000| Audio Banks (.bnk)|
 | -0x5000 | Script File |
 | -0xB500 | Texture File |
 | -0xB000 | Model File |
-| -0x7000 | Animation File |
+| -0xC300 | Physics File |
+| -0xD000 | Collision Params File |
+| -0x7000 | Animation File Data (Section uses data offset/sizes in chunk file header) |
 | -0x7100 | Skeleton File |
 
 Data chunks
