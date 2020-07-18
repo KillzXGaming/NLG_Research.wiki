@@ -10,7 +10,7 @@ A list of all the chunks used in this section.
 | -0x7102| [Bone information (hashes, parenting, etc).](https://github.com/KillzXGaming/NLG_Research/wiki/Skeleton-Chunk-(LM2)#bone-information)|
 | -0x7103| [Bone Coordinate Data (Local)](https://github.com/KillzXGaming/NLG_Research/wiki/Skeleton-Chunk-(LM2)#bone-coordinates)|
 | -0x7104| [Bone Index List](https://github.com/KillzXGaming/NLG_Research/wiki/Skeleton-Chunk-(LM2)#bone-index-list)|
-| -0x7105| ]Bone Hashes and IDs](https://github.com/KillzXGaming/NLG_Research/wiki/Skeleton-Chunk-(LM2)#bone-hash-list)|
+| -0x7105| [Bone Hashes and IDs](https://github.com/KillzXGaming/NLG_Research/wiki/Skeleton-Chunk-(LM2)#bone-hash-list)|
 
 ## Skeleton  Header
 
