@@ -1,4 +1,4 @@
-This section contains info on bones used by a model to be animated by a skeleton animation (chunk 0x7000)
+This section contains info on bones used by a model to be animated by a skeleton animation (chunk 0x7100)
 
 ## Chunk List
 
