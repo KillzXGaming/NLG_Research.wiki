@@ -4,8 +4,8 @@ This section contains info on bones used by a model to be animated by a skeleton
 
 A list of all the chunks used in this section.
 
-| Offset | Size | Type | Description |
-| --- | --- | --- | --- |
+| Type| Description |
+| --- | --- |
 | -0x7101| Skeleton Header|
 | -0x7102| Skeleton Hashes and some additional data.|
 | -0x7103| Skeleton Bone Coordinate Data (Local)|
