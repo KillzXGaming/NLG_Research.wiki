@@ -43,9 +43,9 @@ The first 52 blocks are used for chunk tables. Usually they may duplicate the ta
 | -0x04 | 4 | UInt32| Decompressed Size|
 | -0x08 | 4 | UInt32| Compressed Size|
 | -0x09 | 1| Byte| Unknown|
-| -0x0A | 2| Byte| Unknown|
-| -0x0B | 3| Byte| Source Data File Index|
-| -0x0C | 4| Byte| Unknown|
+| -0x0A | 1| Byte| Unknown|
+| -0x0B | 1| Byte| Source Data File Index|
+| -0x0C | 1| Byte| Unknown|
 
 The source data file index determines which file to use (.data, .debug, etc) using the string table. Keep in mind many external files will be scrubbed from the game and the offsets/sizes will only work on the correct external files. The only important source index is 0 (.data)
 
