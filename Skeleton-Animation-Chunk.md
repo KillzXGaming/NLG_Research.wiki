@@ -10,6 +10,7 @@ This chunk is type 0x7000 and does not use sub chunks but direct data offsets/si
 | -0x08 | 4 | Float| Duration|
 | -0x0C | 4 | UInt32| Unknown (always 0?)|
 
+After is a list of all the tracks from the track count.
 
 ## Track
 
@@ -22,3 +23,4 @@ This chunk is type 0x7000 and does not use sub chunks but direct data offsets/si
 | -0x07 | 1| Byte| Opcode|
 | -0x08 | 4 | UInt32| Data Offset (relative to start of header) |
 
+Next is the data which uses the track's data offset from the start of the animation header.
