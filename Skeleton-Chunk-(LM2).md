@@ -8,15 +8,61 @@ A list of all the chunks used in this section.
 | --- | --- |
 | -0x7101| Skeleton Header|
 | -0x7102| Bone information (hashes, parenting, etc).|
-| -0x7103| Skeleton Bone Coordinate Data (Local)|
-| -0x7104| Animation Frame Data? uints with frames|
+| -0x7103| Bone Coordinate Data (Local)|
+| -0x7104| Bone Index List|
 | -0x7105| Bone Hashes and IDs|
 
+## Skeleton  Header
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| -0x00 | 4 | UInt32| Bone Count. |
+| -0x04 | 4 | UInt32| Unknown (0). |
+| -0x08 | 4 | UInt32| Unknown (0). |
+| -0x0C | 4 | UInt32| Unknown (0). |
+| -0x10 | 4 | UInt32| Bone Index List Count |
+| -0x14 | 4 | UInt32| Unknown (0). |
+| -0x18 | 4 | UInt32| Unknown (0). |
+
+##  Bone information 
+
+**Size = 12 * Bone Count**
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| -0x00 | 4 | UInt32| Bone Hash. |
+| -0x04 | 2 | Int16| Parent Index. |
+| -0x06 | 2 | UInt16| Unknown. |
+| -0x08 | 2 | UInt16| Bone Index. |
+| -0x0A | 2 | Byte| Unknown. |
+| -0x0B | 2 | Byte| Unknown. |
+
+## Bone Coordinates
+
+**Size = 8 * Bone Count**
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| -0x00 | 16| Float[4]| Quaternion. |
+| -0x10 | 12| Float[3]| Translation. |
+| -0x1C | 12| Float[3]| Scale. |
+
+## Bone Index List
+
+A list of bone indices with an unknown purpose. May not include the root bone.
+
+**Size = 4 * Bone Index List Count**
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| -0x00 | 4 | UInt32| Bone Index. |
+
+
 ## Bone Hash List
+
+**Size = 8 * Bone Count**
 
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | -0x00 | 4 | UInt32| Bone Hash. |
 | -0x04 | 4 | UInt32| Bone Index. |
-
-
