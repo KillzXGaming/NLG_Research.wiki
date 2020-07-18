@@ -32,9 +32,9 @@ A list of all the chunks used in this section.
 | --- | --- | --- | --- |
 | -0x00 | 4 | UInt32| Bone Hash. |
 | -0x04 | 2 | Int16| Parent Index. |
-| -0x06 | 2 | UInt16| Unknown. |
+| -0x06 | 2 | UInt16| Total Child Count. |
 | -0x08 | 2 | UInt16| Bone Index. |
-| -0x0A | 2 | Byte| Unknown. |
+| -0x0A | 2 | Byte| Child Count. |
 | -0x0B | 2 | Byte| Unknown. |
 
 ## Bone Coordinates
