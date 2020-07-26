@@ -12,6 +12,23 @@ A list of all the chunks used in this section.
 | -0x5014| [Script Elements (Lambdas, script references, etc)](https://github.com/KillzXGaming/NLG_Research/wiki/Script-File#script-element)|
 | -0x5015| [Unknown Section](https://github.com/KillzXGaming/NLG_Research/wiki/Script-File#unknown-section)|
 
+## Hash Examples
+
+Many things are referenced by hashes.
+
+Global.$lambda1
+Global.$lambda2
+Global.$lambda3
+Global
+
+External cutscenes
+
+Art/Levels/Common/Art/NIS/Loading_Screen/Loading_Screen.nlg
+Art/Props/Common/Gameplay/VacuumNozzle/VacuumNozzle.nlg
+
+These are just a few examples of how these hashes may look like.
+
+
 ## Script Element
 
 Count = Data Size / 12.
