@@ -26,8 +26,7 @@ Count = Data Size / 12.
 ## Script Element Bundles
 
 A list of hashes that link to multiple elements and/or scripts.
-
-Count = Data Size / 8.
+To read these, you read until the end of the data chunk.
 
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
