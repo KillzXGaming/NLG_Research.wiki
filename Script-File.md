@@ -16,15 +16,19 @@ A list of all the chunks used in this section.
 
 Many things are referenced by hashes.
 
-Global.$lambda1
-Global.$lambda2
-Global.$lambda3
-Global
+`Global.$lambda1`
 
-External cutscenes
+`Global.$lambda2`
 
-Art/Levels/Common/Art/NIS/Loading_Screen/Loading_Screen.nlg
-Art/Props/Common/Gameplay/VacuumNozzle/VacuumNozzle.nlg
+`Global.$lambda3`
+
+`Global`
+
+External cut-scenes
+
+`Art/Levels/Common/Art/NIS/Loading_Screen/Loading_Screen.nlg`
+
+`Art/Props/Common/Gameplay/VacuumNozzle/VacuumNozzle.nlg`
 
 These are just a few examples of how these hashes may look like.
 
