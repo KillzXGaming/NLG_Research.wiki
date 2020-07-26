@@ -10,6 +10,7 @@ A list of all the chunks used in this section.
 | -0x5012| [Script Data](https://github.com/KillzXGaming/NLG_Research/wiki/Script-File#script-data)|
 | -0x5013| [Script Info](https://github.com/KillzXGaming/NLG_Research/wiki/Script-File#script-info)|
 | -0x5014| [Script Elements (Lambdas, script references, etc)](https://github.com/KillzXGaming/NLG_Research/wiki/Script-File#script-element)|
+| -0x5015| [Unknown Section]()|
 
 ## Script Element
 
@@ -39,6 +40,17 @@ Count = Data Size / 8.
 | --- | --- | --- | --- |
 | -0x00 | 4 | UInt32| Hash. |
 | -0x04 | 4 | UInt32| Unknown. (Always 0?) |
+
+## Unknown Section
+
+Count = Data Size / 12.
+
+| Offset | Size | Type | Description |
+| --- | --- | --- | --- |
+| -0x00 | 4 | UInt32| Hash. |
+| -0x04 | 4 | UInt32| Unknown. (0x5560CC24) |
+| -0x08 | 4 | UInt32| Offset for unknown purpose (increases by 12). |
+
 
 ## Script Data
 
