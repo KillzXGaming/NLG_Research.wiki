@@ -23,6 +23,8 @@ Count = Data Size / 12.
 
 ## Script Reference
 
+A list of hashes that link to script files either external or internal.
+
 Count = Data Size / 8.
 
 | Offset | Size | Type | Description |
