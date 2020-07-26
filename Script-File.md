@@ -7,7 +7,7 @@ A list of all the chunks used in this section.
 | Type| Description |
 | --- | --- |
 | -0x5012| [Script Data](https://github.com/KillzXGaming/NLG_Research/wiki/Script-File#script-data)|
-| -0x5011| [Script References]()|
+| -0x5011| [Script References](https://github.com/KillzXGaming/NLG_Research/wiki/Script-File#script-reference)|
 | -0x5014| [Script Elements (Lambdas, script references, etc)](https://github.com/KillzXGaming/NLG_Research/wiki/Script-File#script-element)|
 
 ## Script Element
