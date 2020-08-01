@@ -34,9 +34,9 @@ Contains information on the model meshes. 0x40 bytes in size.
 ### Index Format
 | Value | Type|
 | --- | --- |
-| -0x0000 | Uint16|
-| -0x4000 | Uint32|
-| -0x8000 | Uint8|
+| -0x0000 | UInt16|
+| -0x4000 | UInt32|
+| -0x8000 | Byte|
 
 ### Index Table
 
