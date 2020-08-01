@@ -25,8 +25,9 @@ Contains information on the model meshes. 0x40 bytes in size.
 | -0x14 | 2 | UInt16| Padding. |
 | -0x16 | 2 | UInt16| Unknown. (shifts by 4 each mesh) |
 | -0x18 | 2 | UInt16| Unknown. |
-| -0x1A | 8 | UInt64| Format. |
-| -0x22 | 4| UInt32| Unknown. |
+| -0x1A | 4 | UInt32| Material Hash. |
+| -0x1E | 4 | UInt32| Material Extra Hash. |
+| -0x22 | 4|  UInt32| Unknown. |
 | -0x26 | 4 | UInt32| Unknown. 0xFFFF for static meshes without weight table/pointer.|
 | -0x28 | 2 | UInt16| Unknown. |
 | -0x2A | 4 | UInt32| Unknown. |
