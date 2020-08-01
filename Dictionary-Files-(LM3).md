@@ -128,5 +128,5 @@ Data chunks
 | -0x7106| Bone Parenting. |
 
 ## Chunk Data
-[- Models](https://github.com/KillzXGaming/LM3_Research/wiki/Model-Chunks)
+[- Models](https://github.com/KillzXGaming/NLG_Research/wiki/Model-Chunks-(LM3))
 [- Textures](https://github.com/KillzXGaming/LM3_Research/wiki/Texture-Chunk)
