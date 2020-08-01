@@ -20,7 +20,9 @@ Contains information on the model meshes. 0x40 bytes in size.
 | -0x08 | 2 | UInt16| Index Count. |
 | -0x0A | 2 | UInt16| [Index Format](https://github.com/KillzXGaming/LM3_Research/wiki/Model-Chunks#index-format) |
 | -0x0E | 4 | UInt32| Vertex Count. |
-| -0x12 | 4 | UInt32| Unknown. |
+| -0x12 | 1 | Byte| Unknown. |
+| -0x13 | 1 | Byte| Material Lookup Pointer Count. |
+| -0x14 | 2 | UInt16| Padding. |
 | -0x16 | 2 | UInt16| Unknown. (shifts by 4 each mesh) |
 | -0x18 | 2 | UInt16| Unknown. |
 | -0x1A | 8 | UInt64| Format. |
@@ -32,8 +34,9 @@ Contains information on the model meshes. 0x40 bytes in size.
 ### Index Format
 | Value | Type|
 | --- | --- |
-| -0x0000 | UShort|
-| -0x8000 | Byte |
+| -0x0000 | Uint16|
+| -0x4000 | Uint32|
+| -0x8000 | Uint8|
 
 ### Index Table
 
