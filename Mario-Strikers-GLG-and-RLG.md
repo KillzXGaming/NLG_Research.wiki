@@ -199,6 +199,7 @@ This section simply stores all the bone and hash data. After the section header 
 ### Bone Data
 
 **Bone Count = SectionSize / 68**
+** Note, the bones themselves are located in .sanim files with parenting information)**
 
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
