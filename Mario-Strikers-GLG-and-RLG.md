@@ -203,19 +203,4 @@ This section simply stores all the bone and hash data. After the section header 
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | -0x00 | 4| UInt32 | Bone Hash ID|
-| -0x04 | 4| Float| Unknown|
-| -0x08 | 4| Float| Unknown|
-| -0x0C | 4| Float| Unknown|
-| -0x10 | 4| Float| Unknown (0)|
-| -0x14 | 4| Float| Scale X ?|
-| -0x18 | 4| Float| Scale Y ?|
-| -0x1C | 4| Float| Scale Z ?|
-| -0x20 | 4| Float| Unknown (0)|
-| -0x24 | 4| Float| Rotate X ?|
-| -0x28 | 4| Float| Rotate Y ?|
-| -0x2C | 4| Float| Rotate Z ?|
-| -0x30 | 4| Float| Unknown (0)|
-| -0x34 | 4| Float| Translate X|
-| -0x38 | 4| Float| Translate Y|
-| -0x3C | 4| Float| Translate Z|
-| -0x40 | 4| Float| Unknown (1 or 0.9)|
+| -0x04 | 64| Float[16]| Transform Matrix|
