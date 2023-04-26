@@ -9,7 +9,7 @@ A list of all the chunks used in this section.
 | -0x5011| [Script Hash Bundles](https://github.com/KillzXGaming/NLG_Research/wiki/Script-File#script-hash-bundles)|
 | -0x5012| [Script Data](https://github.com/KillzXGaming/NLG_Research/wiki/Script-File#script-data)|
 | -0x5013| [Script Header](https://github.com/KillzXGaming/NLG_Research/wiki/Script-File#script-header)|
-| -0x5014| [Script Functions(https://github.com/KillzXGaming/NLG_Research/wiki/Script-File#script-functions)|
+| -0x5014| [Script Functions](https://github.com/KillzXGaming/NLG_Research/wiki/Script-File#script-functions)|
 | -0x5015| [Unknown Section](https://github.com/KillzXGaming/NLG_Research/wiki/Script-File#unknown-section)|
 
 ## Script Functions
