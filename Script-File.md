@@ -159,4 +159,48 @@ void ExecuteScript(Function function)
 
 ```
 
-=
+## Operation types
+
+| Type|Value|Info|
+| --- | --- |--- |
+| -0x0| READ| Reads Data by multplying value * 4 from data section. |
+| -0x1| UNKNOWN| |
+| -0x2| UNKNOWN| |
+| -0x3| UNKNOWN| |
+| -0x4| SET| Sets a value directly. |
+| -0x5| UNKNOWN| |
+| -0x6| UNKNOWN| |
+| -0x7| UNKNOWN| |
+| -0x8| UNKNOWN| |
+| -0x9| UNKNOWN| |
+| -0xA| NOOP| No operation |
+| -0xB| UNKNOWN| |
+| -0xC| EXEC| Applies current values and may close current function depending on some code. |
+| -0xD| UNKNOWN| |
+| -0xE| UNKNOWN| |
+| -0xF| UNKNOWN| |
+| -0x10| UNKNOWN| |
+| -0x11| UNKNOWN| |
+| -0x12| UNKNOWN| |
+| -0x13| UNKNOWN| |
+| -0x14| UNKNOWN| |
+| -0x15| UNKNOWN| |
+| -0x16| UNKNOWN| |
+| -0x17| UNKNOWN| |
+| -0x18| UNKNOWN| |
+| -0x19| UNKNOWN| |
+| -0x1a| UNKNOWN| |
+| -0x1b| UNKNOWN| |
+| -0x1c| UNKNOWN| |
+| -0x1d| UNKNOWN| |
+| -0x1e| UNKNOWN| |
+| -0x1f| UNKNOWN| |
+| -0x20| UNKNOWN| |
+| -0x21| UNKNOWN| |
+| -0x22| UNKNOWN| |
+| -0x23| UNKNOWN| |
+| -0x24| UNKNOWN| |
+| -0x25| UNKNOWN| |
+| -0x26| UNKNOWN| |
+
+
