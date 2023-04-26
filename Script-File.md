@@ -122,8 +122,9 @@ void ExecuteScript(Function function)
 			case 0xa: break; //No operation
 			case 0xb: break; //Unknown
 			case 0xc: 
-				//code ends here.
+				//code may close here.
 				//There is extra code here for applying values
+				//Under certain conditions, some values may contiue to keep reading code.
 				//Unsure how it works yet
 				return;
 			case 0xd: break; //Unknown
