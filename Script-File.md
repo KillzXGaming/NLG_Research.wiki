@@ -77,7 +77,7 @@ Executing a script file can be done based on this sample code:
 
 //Section 0x5014
 
-Function
+struct Function
 {
 	uint Hash;
 	uint CodeStartIndex;
@@ -107,7 +107,7 @@ void ExecuteScript(Function function)
 		uint operation = code >> 10;
 		switch (operation)
 		{
-			case 0: //read data from data section
+			case 0: //read data from data section. Can be float or hash.
 				data = read(0x10 + value * 4);
 				break;
 			case 1: break; //Unknown
