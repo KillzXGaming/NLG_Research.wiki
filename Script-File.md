@@ -6,45 +6,27 @@ A list of all the chunks used in this section.
 
 | Type| Description |
 | --- | --- |
-| -0x5011| [Script Element Bundles](https://github.com/KillzXGaming/NLG_Research/wiki/Script-File#script-element-bundles)|
+| -0x5011| [Script Hash Bundles](https://github.com/KillzXGaming/NLG_Research/wiki/Script-File#script-hash-bundles)|
 | -0x5012| [Script Data](https://github.com/KillzXGaming/NLG_Research/wiki/Script-File#script-data)|
-| -0x5013| [Script Info](https://github.com/KillzXGaming/NLG_Research/wiki/Script-File#script-info)|
-| -0x5014| [Script Elements (Lambdas, script references, etc)](https://github.com/KillzXGaming/NLG_Research/wiki/Script-File#script-element)|
+| -0x5013| [Script Header](https://github.com/KillzXGaming/NLG_Research/wiki/Script-File#script-header)|
+| -0x5014| [Script Functions(https://github.com/KillzXGaming/NLG_Research/wiki/Script-File#script-functions)|
 | -0x5015| [Unknown Section](https://github.com/KillzXGaming/NLG_Research/wiki/Script-File#unknown-section)|
 
-## Hash Examples
+## Script Functions
 
-Many things are referenced by hashes.
-
-`Global.$lambda1`
-
-`Global.$lambda2`
-
-`Global.$lambda3`
-
-`Global`
-
-External cut-scenes
-
-`Art/Levels/Common/Art/NIS/Loading_Screen/Loading_Screen.nlg`
-
-`Art/Props/Common/Gameplay/VacuumNozzle/VacuumNozzle.nlg`
-
-These are just a few examples of how these hashes may look like.
-
-
-## Script Element
+These execute code from a start index from the script data code section.
+The game then reads the code until it reaches the operation code `0xC` to end.
 
 Count = Data Size / 12.
 
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
 | -0x00 | 4 | UInt32| Hash. |
-| -0x04 | 4 | UInt32| Operation Index. |
-| -0x08 | 2 | UInt16| Unknown. Usually 0x0000 or 0x0001 or 0x0002 (Maybe field types?) |
-| -0x0A | 2 | UInt16| Unknown. Usually 0x0000 or 0x0001 or 0x0002 (Maybe field types?) |
+| -0x04 | 4 | UInt32| Code Start Index. |
+| -0x08 | 2 | UInt16| Unknown. Usually 0x0000 or 0x0001 or 0x0002 |
+| -0x0A | 2 | UInt16| Unknown. Usually 0x0000 or 0x0001 or 0x0002 |
 
-## Script Element Bundles
+## Script Hash Bundles
 
 A list of hashes that link to multiple elements and/or scripts.
 To read these, you read until the end of the data chunk.
@@ -54,14 +36,18 @@ To read these, you read until the end of the data chunk.
 | -0x00 | 4 | UInt32| Count |
 | -0x04 | 4 | UInt32| Hashes[Count]. |
 
-## Script Info
+## Script Header
+
+Count = Data Size / 8. Each script can have their own hash table chunk.
 
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
-| -0x00 | 4 | UInt32| Hash. |
-| -0x04 | 4 | UInt32| Unknown. (Always 0?) |
+| -0x00 | 4 | UInt32| Hash. Often string "Global" |
+| -0x04 | 4 | UInt32| Unknown. (some buffer size related to 0x5015? Usually 0) |
 
 ## Unknown Section
+
+This section is not usually used and may regard the 0x4 entry in script header.
 
 Count = Data Size / 12.
 
@@ -78,17 +64,99 @@ The header is 16 bytes and includes section sizes.
 
 | Offset | Size | Type | Description |
 | --- | --- | --- | --- |
-| -0x00 | 4 | UInt32| Unknown. |
-| -0x04 | 4 | UInt32| Operation Section Size.  |
-| -0x08 | 4 | UInt32| Data Section Size. |
-| -0x0C | 4 | UInt32| String Section Size. |
+| -0x00 | 4 | UInt32| Hash of type. "COGScriptInterpreter" for level data. |
+| -0x04 | 4 | UInt32| Code Size.  |
+| -0x08 | 4 | UInt32| Raw Data Size. |
+| -0x0C | 4 | UInt32| String Table Size. |
 
-The after the header is the data section. following the operation section then the string section.
-Some files will not use a data section and only have operations.
+The after the header is the data section then code data, then string table. 
 
-You first need to read the operation data. Here you seek the header size (16) + the data section size.
+Executing a script file can be done based on this sample code:
 
-Operation codes are not known currently, however they seem to be a list of ushorts. Elements index these for when they start their operations.
+```c
 
+//Section 0x5014
+
+Function
+{
+	uint Hash;
+	uint CodeStartIndex;
+	ushort Flag1; //0x0002
+	ushort Flag2; //0x0002
+}
+
+//Section 0x5012
+
+void ExecuteScript(Function function)
+{
+	uint hashType;
+	uint codeSize;
+	uint dataSize;
+	uint stringTableSize;
+	
+	//Skip data and read the code
+	//Each function has a start index, which the index multiplies by 2
+	SeekBegin(0x10 + dataSize + (function.CodeStartIndex * 2));
+	
+	while (true) //Code loops until op code 0xc is reached
+	{
+		ushort code;
+		//Code/reg value
+		uint value = code & 0xffff03ff;
+		//Operation type
+		uint operation = code >> 10;
+		switch (operation)
+		{
+			case 0: //read data from data section
+				data = read(0x10 + value * 4);
+				break;
+			case 1: break; //Unknown
+			case 2: break; //Unknown
+			case 3: break; //Unknown
+			case 4:  //set value
+				data = value;
+				break;
+			case 7: break; //Unknown
+			case 8: break; //Unknown
+			case 9: break; //Unknown
+			case 0xa: break; //No operation
+			case 0xb: break; //Unknown
+			case 0xc: 
+				//code ends here.
+				//There is extra code here for applying values
+				//Unsure how it works yet
+				return;
+			case 0xd: break; //Unknown
+			case 0xe: break; //Unknown
+			case 0xf: break; //Unknown
+			case 0x10: break; //Unknown
+			case 0x11: break; //Unknown
+			case 0x12: break; //Unknown
+			case 0x13: break; //Unknown
+			case 0x14: break; //Unknown
+			case 0x15: break; //Unknown
+			case 0x16: break; //Unknown
+			case 0x17: break; //Unknown
+			case 0x18: break; //Unknown
+			case 0x19: break; //Unknown
+			case 0x1a: break; //Unknown
+			case 0x1b: break; //Unknown
+			case 0x1c: break; //Unknown
+			case 0x1d: break; //Unknown
+			case 0x1e: break; //Unknown
+			case 0x1f: break; //Unknown
+			case 0x20: break; //Unknown
+			case 0x21: break; //Unknown
+			case 0x22: break; //Unknown
+			case 0x23: break; //Unknown
+			case 0x24: break; //Unknown
+			case 0x25: break; //Unknown
+			case 0x26: break; //Unknown
+		}
+	}
+}
+
+
+```
 
 =
