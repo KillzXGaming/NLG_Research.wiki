@@ -128,9 +128,9 @@ void ExecuteScript(Function function)
 				//Unsure how it works yet
 				return;
 			case 0xd: break; //Unknown
-			case 0xe: break; //Unknown
+			case 0xe: break; //Maybe push(). Adjusts data pointer
 			case 0xf: break; //Unknown
-			case 0x10: break; //Unknown
+			case 0x10: break; //Maybe pop(). Adjusts move and data values
 			case 0x11: break; //Unknown
 			case 0x12: break; //Unknown
 			case 0x13: break; //Unknown
