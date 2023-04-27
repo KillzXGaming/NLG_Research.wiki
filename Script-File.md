@@ -178,9 +178,9 @@ void ExecuteScript(Function function)
 | -0xB| NOOP| No operation| |
 | -0xC| EXEC| Applies current values and may close current function depending on some code. |
 | -0xD| UNKNOWN| |
-| -0xE| UNKNOWN| |
+| -0xE| UNKNOWN| Sets the inital code data pos. Unsure but this maybe push() |
 | -0xF| UNKNOWN| |
-| -0x10| UNKNOWN| |
+| -0x10| UNKNOWN| Allocates the last 2 data values in memory for some reason. Maybe pop() |
 | -0x11| UNKNOWN| |
 | -0x12| UNKNOWN| |
 | -0x13| UNKNOWN| |
