@@ -119,8 +119,8 @@ void ExecuteScript(Function function)
 			case 7: break; //Unknown
 			case 8: break; //Unknown
 			case 9: break; //Unknown
-			case 0xa: break; //No operation
-			case 0xb: break; //Unknown
+			case 0xa: break; //Unknown
+			case 0xb: break; //No operation
 			case 0xc: 
 				//code may close here.
 				//There is extra code here for applying values
@@ -174,8 +174,8 @@ void ExecuteScript(Function function)
 | -0x7| UNKNOWN| |
 | -0x8| UNKNOWN| |
 | -0x9| UNKNOWN| |
-| -0xA| NOOP| No operation |
-| -0xB| UNKNOWN| |
+| -0xA| UNKNOWN| |
+| -0xB| NOOP| No operation| |
 | -0xC| EXEC| Applies current values and may close current function depending on some code. |
 | -0xD| UNKNOWN| |
 | -0xE| UNKNOWN| |
