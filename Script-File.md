@@ -135,7 +135,7 @@ void ExecuteScript(Function function)
 			case 0x12: break; //Unknown
 			case 0x13: break; //Unknown
 			case 0x14: break; //Unknown
-			case 0x15: break; //Unknown. May store a variable ID for read/set data
+			case 0x15: break; //Move data pointer
 			case 0x16: break; //Unknown
 			case 0x17: break; //Unknown
 			case 0x18: break; //Unknown
@@ -185,7 +185,7 @@ void ExecuteScript(Function function)
 | -0x12| UNKNOWN| |
 | -0x13| UNKNOWN| |
 | -0x14| UNKNOWN| |
-| -0x15| UNKNOWN| May store a variable ID for read/set data |
+| -0x15| MOVE| Moves data pointer |
 | -0x16| UNKNOWN| |
 | -0x17| UNKNOWN| |
 | -0x18| UNKNOWN| |
