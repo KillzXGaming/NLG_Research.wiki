@@ -128,14 +128,22 @@ void ExecuteScript(Function function)
 				//Unsure how it works yet
 				return;
 			case 0xd: break; //Unknown
-			case 0xe: break; //Maybe push(). Adjusts data pointer
+			case 0xe: break; //Adjusts some kind of pointer?
 			case 0xf: break; //Unknown
-			case 0x10: break; //Maybe pop(). Adjusts move and data values
+			case 0x10: //MOV
+                             //Last 2 operations will be a pointer and a read value
+                             pointer = data[-8] //
+                             value = data[-4]
+                             //Apply value at pointer
+                             (int*)data[-8] = value;
+		             break; //MOV
 			case 0x11: break; //Unknown
 			case 0x12: break; //Unknown
 			case 0x13: break; //Unknown
 			case 0x14: break; //Unknown
-			case 0x15: break; //Move data pointer
+			case 0x15:  //Sets a data pointer
+                             (int*)data += val;
+                             break; 
 			case 0x16: break; //Unknown
 			case 0x17: break; //Unknown
 			case 0x18: break; //Unknown
@@ -180,12 +188,12 @@ void ExecuteScript(Function function)
 | -0xD| UNKNOWN| |
 | -0xE| UNKNOWN| Sets the inital code data pos. Unsure but this maybe push() |
 | -0xF| UNKNOWN| |
-| -0x10| UNKNOWN| Allocates the last 2 data values in memory for some reason. Maybe pop() |
+| -0x10| MOV| Uses the pointer from 0x15 and applys it to the previous READ value. |
 | -0x11| UNKNOWN| |
 | -0x12| UNKNOWN| |
 | -0x13| UNKNOWN| |
 | -0x14| UNKNOWN| |
-| -0x15| MOVE| Moves data pointer |
+| -0x15| POINTER| Shifts current code position with a pointer value |
 | -0x16| UNKNOWN| |
 | -0x17| UNKNOWN| |
 | -0x18| UNKNOWN| |
