@@ -181,7 +181,7 @@ void ExecuteScript(Function function)
 | -0x4| SET| Sets a value directly. |
 | -0x5| UNKNOWN| |
 | -0x6| UNKNOWN| |
-| -0x7| UNKNOWN| |
+| -0x7| CMD| Runs a command. |
 | -0x8| UNKNOWN| |
 | -0x9| UNKNOWN| |
 | -0xA| UNKNOWN| |
@@ -214,4 +214,12 @@ void ExecuteScript(Function function)
 | -0x25| UNKNOWN| |
 | -0x26| UNKNOWN| |
 
+## Command types
 
+| Type|Value|Info|
+| -57| BOOL| Sets data behind it as a boolean |
+| -21| LIST_ITEM | Creates a list item to be added from command 424 |
+| -434| LIST_ADD| Adds the previously made list item to a list |
+| -560| MATRIX| Sets data behind it as a matrix 4x4 (16 floats) |
+| -821| VEC3| Sets data behind it as a vector 3 (3 floats) |
+| -824| VEC4| Sets data behind it as a vector 4 (4 floats) |
