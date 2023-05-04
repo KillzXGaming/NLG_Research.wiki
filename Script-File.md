@@ -116,7 +116,8 @@ void ExecuteScript(Function function)
 			case 4:  //set value
 				data = value;
 				break;
-			case 7: break; //Unknown
+			case 7: //Sets a special command to run. Can set vector types from previously read data
+                               break; 
 			case 8: break; //Unknown
 			case 9: break; //Unknown
 			case 0xa: break; //Unknown
@@ -129,15 +130,20 @@ void ExecuteScript(Function function)
 				return;
 			case 0xd: break; //Unknown
 			case 0xe:  //Sets a data pointer. Todo these seem to use some other region to store pointer info 
-                             (int*)data += val * 4;
+                             (int*)data += val * 4 + 4;
                              break; 
 			case 0xf: break; //Unknown
 			case 0x10: //MOV
-                             //Last 2 operations will be a pointer and a read value
-                             pointer = data[-8] //
+                             //Last 2 operations will be a pointer and a read or set value
+                             pointer = data[-8] 
                              value = data[-4]
                              //Apply value at pointer
-                             (int*)data[-8] = value;
+                             if (value == 4) //move 4 bytes
+                                  (int*)data[-8] = value;
+                             if (value == 2) //move 2 bytes
+                                  (int*)data[-8] = (short)value;
+                             if (value == 1) //move 1 byte
+                                  (int*)data[-8] = (byte)value;
 		             break; //MOV
 			case 0x11: break; //Unknown
 			case 0x12: break; //Unknown
