@@ -181,7 +181,7 @@ void ExecuteScript(Function function)
 | -0x4| SET| Sets a value directly. |
 | -0x5| UNKNOWN| |
 | -0x6| UNKNOWN| |
-| -0x7| CMD| [Runs a command]() |
+| -0x7| CMD| [Runs a command](https://github.com/KillzXGaming/NLG_Research/wiki/Script-File#command-types) |
 | -0x8| UNKNOWN| |
 | -0x9| UNKNOWN| |
 | -0xA| UNKNOWN| |
