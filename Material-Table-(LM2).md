@@ -7,7 +7,7 @@ For a mesh to use these, it simply has to have the material name hash for the pr
 ## Sections
 
 | Type | Description |
-| --- | --- | --- | --- |
+| --- | --- |
 | Magic | Description |
 | 0xB400 | Vertex shader |
 | 0xB320| Material Data | 
@@ -17,7 +17,7 @@ The material data then has sub sections
 ## Material
 
 | Type | Description |
-| --- | --- | --- | --- |
+| --- | --- |
 | Magic | Description |
 | 0xB321| Raster flag list. | 
 | 0xB322| Depth flag list. | 
@@ -40,7 +40,7 @@ Variations can include different depth, raster, blend, parameters, and other cha
 ### Material Variant/Sub
 
 | Type | Description |
-| --- | --- | --- | --- |
+| --- | --- |
 | Magic | Description |
 | 0xB331| Render state. | 
 | 0xB322| Header | 
