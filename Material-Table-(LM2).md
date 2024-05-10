@@ -8,7 +8,6 @@ For a mesh to use these, it simply has to have the material name hash for the pr
 
 | Type | Description |
 | --- | --- |
-| Magic | Description |
 | 0xB400 | Vertex shader |
 | 0xB320| Material Data | 
 
@@ -18,7 +17,6 @@ The material data then has sub sections
 
 | Type | Description |
 | --- | --- |
-| Magic | Description |
 | 0xB321| Raster flag list. | 
 | 0xB322| Depth flag list. | 
 | 0xB323| Blend flag list. | 
@@ -40,7 +38,6 @@ Variations can include different depth, raster, blend, parameters, and other cha
 
 | Type | Description |
 | --- | --- |
-| Magic | Description |
 | 0xB331| Render state. | 
 | 0xB322| Header | 
 | 0xB323| Name (as string) | 
@@ -48,3 +45,29 @@ Variations can include different depth, raster, blend, parameters, and other cha
 | 0xB325| Indices with unknown purpose. | 
 
 
+### Render state
+
+| Type | Description |
+| --- | --- |
+| sbyte | RasterizerConfigIndex | 
+| sbyte | DepthConfigIndex| 
+| sbyte | BlendConfigIndex| 
+| byte | RenderSetting1 (3)| 
+| byte | RenderSetting2 (2)| 
+| byte | RenderSetting3 (0xFF)| 
+| byte | RenderSetting4 (0xFF)| 
+| byte | RenderSetting5 (0)| 
+| uint32 | Unknown | 
+| uint32 | Unknown | 
+| uint32 | Unknown | 
+
+
+### Header
+
+| Type | Description |
+| --- | --- |
+| ushort| VariationID| 
+| byte| NumUsedParameters| 
+| byte| NumUsedIndices| 
+| ushort| Vertex ShaderCode Offset (the shader function offset to start code) | 
+| ushort| Geometry ShaderCode Offset (the shader function offset to start code) | 
