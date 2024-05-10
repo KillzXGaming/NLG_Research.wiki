@@ -29,7 +29,6 @@ The material data then has sub sections
 | 0xB328| Material parameter offsets as bytes. | 
 | 0xB329| Vertex shader indices as bytes. Always 0 as there is only one vertex shader. | 
 | 0xB32A| Vertex shader offsets as bytes. | 
-| 0xB32A| Vertex shader offsets as bytes. | 
 | 0xB32C| Variation ID list in ushorts. | 
 | 0xB32D| Variation render order ID list in shorts. | 
 | 0xB330| Variation list. | 
